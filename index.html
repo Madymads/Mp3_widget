@@ -373,8 +373,7 @@ button,input{font:inherit}button{cursor:pointer}
     $("statusText").textContent="LOADED";render();
     if(autoplay){try{await audio.play()}catch(e){toast("Toca reproducir para iniciar la canción.")}}
     updatePlayButton();
-  }catch(e){toast("No se pudo abrir "+(s.title||"la canción")+": "+(e.message||"error")+". Revisa que el archivo exista en Storage.");updatePlayButton()}
- }
+}catch(e){updatePlayButton()}
  function updatePlayButton(){let p=!audio.paused;$("play").textContent=p?"Ⅱ":"▶";$("play").setAttribute("aria-label",p?"Pausar":"Reproducir");$("wheelPause").textContent=p?"Ⅱ":"▶";$("statusText").textContent=p?"PLAYING":(current>=0?"PAUSED":"READY")}
  async function next(){
   if(!songs.length)return;
