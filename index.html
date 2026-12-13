@@ -23,7 +23,7 @@ button,input{font:inherit}button{cursor:pointer}
 .brand{display:none}
 .screen{background:#fff;border:0;border-radius:30px;padding:24px 25px 22px;min-height:520px;position:relative;box-shadow:0 0 0 17px #F8BFD3;margin:0 2px 38px}
 .screen-top{display:flex;align-items:center;justify-content:space-between;color:#555;font-size:14px;font-weight:700;margin-bottom:28px;padding-bottom:22px;border-bottom:2px solid #e8e8e8;white-space:nowrap}
-.status{display:flex;align-items:center;gap:3px;color:#888;font-size:11px;white-space:nowrap;font-weight:400}.dot{width:10px;height:10px;border-radius:50%;background:#9cc4a8;display:inline-block}
+.status{display:flex;align-items:center;gap:2px;color:#888;font-size:8px;white-space:nowrap;font-weight:400;flex-shrink:0}.status span{font-size:8px}.dot{width:7px;height:7px;border-radius:50%;background:#9cc4a8;display:inline-block}
 .screen-heading{font-size:clamp(16px,2.5vw,22px);font-weight:700;color:#555;margin:0 0 16px}
 .now-playing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,31%);gap:20px;align-items:center}
 .track-info{text-align:left;min-width:0}.track-title{font-size:clamp(16px,2.5vw,24px);font-weight:700;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -93,7 +93,7 @@ button,input{font:inherit}button{cursor:pointer}
 </div>
 <div class="player hidden" id="playerApp">
   <section class="screen">
-   <div class="screen-top"><span>MY MP3</span><span class="status">ᯤ 𓈆<span id="batteryText">100%</span> ♡
+   <div class="screen-top"><span>MY MP3</span><span class="status">ᯤ <span id="batteryText">100%</span> ♡
    <div id="nowPlayingView">
      <h2 class="screen-heading">Nᴏᴡ ᴘʟᴀʏɪɴɢ</h2>
      <div class="now-playing-layout">
