@@ -26,7 +26,31 @@ button,input{font:inherit}button{cursor:pointer}
 .status{display:flex;align-items:center;gap:7px;color:#888;font-weight:400}.dot{width:10px;height:10px;border-radius:50%;background:#9cc4a8;display:inline-block}
 .screen-heading{font-size:clamp(16px,2.5vw,22px);font-weight:700;color:#555;margin:0 0 16px}
 .now-playing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,31%);gap:20px;align-items:center}
-.track-info{text-align:left;min-width:0}.track-title{font-size:clamp(16px,2.5vw,24px);font-weight:700;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-info{text-align:left;min-width:0}
+.track-title{
+  font-size:clamp(16px,2.5vw,24px);
+  font-weight:700;
+  color:#333;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  min-width:0;
+}
+.track-title span{
+  display:inline-block;
+  white-space:nowrap;
+  will-change:transform;
+}
+.track-title.is-scrolling span{
+  animation:track-marquee var(--marquee-duration,24s) ease-in-out infinite alternate;
+}
+@keyframes track-marquee{
+  0%,12%{transform:translateX(0)}
+  88%,100%{transform:translateX(calc(-1 * var(--marquee-distance,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .track-title.is-scrolling span{animation:none}
+}
 .track-artist{font-size:clamp(17px,3vw,30px);color:#888;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .art-wrap{width:100%;aspect-ratio:1;background:#fdebf2;border:0;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .art-wrap img{width:100%;height:100%;object-fit:cover;display:none}.art-placeholder{text-align:center;color:#bd88a2;padding:10px}
@@ -360,6 +384,32 @@ button,input{font:inherit}button{cursor:pointer}
    li.onclick=()=>loadTrack(i,true);list.appendChild(li);
   });
  }
+  function setTrackTitle(value){
+  const title=$("trackTitle");
+
+  title.classList.remove("is-scrolling");
+  title.style.removeProperty("--marquee-distance");
+  title.style.removeProperty("--marquee-duration");
+  title.textContent="";
+
+  const span=document.createElement("span");
+  span.textContent=value||"Sin título";
+  title.appendChild(span);
+
+  requestAnimationFrame(()=>{
+    const distance=span.scrollWidth-title.clientWidth;
+
+    if(distance>2){
+      title.style.setProperty("--marquee-distance",`${distance}px`);
+
+      // Movimiento lento: aproximadamente 12 píxeles por segundo.
+      const duration=Math.max(18,distance/12);
+
+      title.style.setProperty("--marquee-duration",`${duration}s`);
+      title.classList.add("is-scrolling");
+    }
+  });
+}
  async function loadTrack(i,autoplay=false){
   if(i<0||i>=songs.length)return;
   current=i;const request=++trackRequest;revokeUrl();const s=songs[i];showScreen("now");
