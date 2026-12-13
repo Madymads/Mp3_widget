@@ -75,7 +75,7 @@ button,input{font:inherit}button{cursor:pointer}
 .song-duration{font-size:10px;color:#b697a5;font-variant-numeric:tabular-nums}.remove{border:0;background:transparent;color:#c49bad;font-size:15px;padding:3px 5px}
 .empty{padding:13px 6px;text-align:center;color:#b695a5;font-size:11px;line-height:1.5}
 .footer{text-align:center;font-size:10px;color:#b58da0;margin:12px 0 1px;letter-spacing:.5px}
-.toast{position:absolute;left:12px;right:12px;bottom:5px;min-height:15px;text-align:center;font-size:10px;color:#a96c87;margin:0;pointer-events:none}
+.toast{display:none!important}
 @media(max-width:520px){body{padding:4px}.player{padding:20px;border-width:9px;border-radius:48px}.screen{padding:17px;min-height:390px;border-radius:22px;box-shadow:0 0 0 10px #F8BFD3;margin-bottom:26px}.screen-top{margin-bottom:22px;padding-bottom:16px}.now-playing-layout{gap:12px}.wheel{width:88%}.wheel-center{border-width:4px}.playlist{margin-top:17px}}
 </style>
 </head>
@@ -402,7 +402,18 @@ button,input{font:inherit}button{cursor:pointer}
     updatePlayButton();
 }catch(e){updatePlayButton()}
  }
- function updatePlayButton(){let p=!audio.paused;$("play").textContent=p?"Ⅱ":"▶";$("play").setAttribute("aria-label",p?"Pausar":"Reproducir");$("wheelPause").textContent=p?"Ⅱ":"▶";$("statusText").textContent=p?"PLAYING":(current>=0?"PAUSED":"READY")}
+ function updatePlayButton(){
+  const playing = !audio.paused;
+  const icon = playing ? "Ⅱ" : "▶";
+
+  $("play").textContent = icon;
+  $("play").setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+
+  $("wheelPause").textContent = icon;
+  $("wheelPause").setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+
+  $("statusText").textContent = playing ? "PLAYING" : (current >= 0 ? "PAUSED" : "READY");
+}
  async function next(){
   if(!songs.length)return;
   let n;
@@ -451,7 +462,19 @@ button,input{font:inherit}button{cursor:pointer}
   }catch(e){toast("No se pudo eliminar: "+(e.message||"error"))}
  }
  $("fileInput").addEventListener("change",e=>addFiles(e.target.files));
- $("play").onclick=async()=>{if(current<0){if(songs.length)await loadTrack(0,true);else toast("Primero añade tus archivos MP3 ♡");return}if(audio.paused){try{await audio.play()}catch(e){toast("No se pudo reproducir este archivo.")}}else audio.pause();updatePlayButton()};
+ $("play").onclick=async()=>{
+  if(current<0){
+    if(songs.length) await loadTrack(0,true);
+    return;
+  }
+  if(audio.paused){
+    try{await audio.play()}
+    catch(e){console.warn("Error de reproducción:",e)}
+  }else{
+    audio.pause();
+  }
+  updatePlayButton();
+};
  $("back").onclick=previous;$("forward").onclick=next;
  $("shuffle").onclick=()=>{shuffle=!shuffle;$("shuffle").classList.toggle("active",shuffle);toast(shuffle?"Orden aleatorio activado.":"Orden normal activado.")};
  $("repeat").onclick=()=>{repeat=!repeat;$("repeat").classList.toggle("active",repeat);toast(repeat?"Repetición de canción activada.":"Repetición desactivada.")};
