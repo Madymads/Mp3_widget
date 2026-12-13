@@ -404,7 +404,7 @@ button,input{font:inherit}button{cursor:pointer}
  }
  function updatePlayButton(){
   const playing = !audio.paused;
-  const icon = playing ? "Ⅱ" : "▶";
+  const icon = playing ? "Ⅱ" : "▷";
 
   $("play").textContent = icon;
   $("play").setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
